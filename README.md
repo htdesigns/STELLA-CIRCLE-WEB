@@ -27,3 +27,4 @@ This repository is intended for GitHub Pages. After the site files are committed
 The launch candidate was assembled from the existing STELLA visitor-site sources. DTM COURSE is marked as under construction, the member showcase uses anonymous placeholder cards, and the 2027 schedule is a proposal, not confirmed bookings. Public launch and external link checks should be verified on the GitHub Pages URL before promoting it.
 
 See `PUBLISH_CHECKLIST.md` for launch acceptance checks.
+GitHub Pages deployment enabled.
