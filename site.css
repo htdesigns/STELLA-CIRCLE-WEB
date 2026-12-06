@@ -21,7 +21,7 @@
 .public-hero{padding:88px 0 78px;position:relative;overflow:hidden}.public-hero:before{content:'✦';position:absolute;right:-55px;top:-190px;font-size:600px;color:rgba(7,91,203,.045);pointer-events:none}
 .public-hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:55px;align-items:center}
 .public-visual{display:grid;place-items:center;position:relative;isolation:isolate;min-height:360px}.public-visual:before{content:'';width:88%;aspect-ratio:1;border-radius:50%;position:absolute;z-index:-1;background:radial-gradient(circle,#d2edff 0,transparent 67%)}
-.public-visual img{width:min(85%,390px);filter:drop-shadow(0 22px 24px rgba(18,56,120,.13));border-radius:50%}
+.public-visual img{width:min(85%,280px);filter:drop-shadow(0 22px 24px rgba(18,56,120,.13));border-radius:50%}
 .public-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:31px}.public-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:11px;text-decoration:none;font-weight:800;font-size:13px;border:1px solid #d9e4f2}
 .public-btn.primary{background:var(--c-blue);color:white;border-color:var(--c-blue)}.public-btn.light{background:white;color:var(--c-blue)}
 .public-btn:hover{transform:translateY(-2px);box-shadow:var(--c-shadow)}
