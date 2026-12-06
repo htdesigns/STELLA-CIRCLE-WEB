@@ -1,0 +1,192 @@
+/* HTDESIGNS Web UI | reusable tokens. Brand-specific values are isolated here. */
+:root {
+  color-scheme: light;
+  --stella-white: #ffffff;
+  --stella-blue: #075bcb;
+  --stella-cyan: #00a8d6;
+  --stella-green: #20a875;
+  --stella-red: #f04450;
+  --stella-navy: #10274a;
+  --stella-ink: #162a40;
+  --stella-muted: #5e7187;
+  --stella-background: #f6faff;
+  --stella-line: #e4ebf4;
+  --stella-blue-pale: #e9f2ff;
+  --stella-radius-sm: 12px;
+  --stella-radius-md: 20px;
+  --stella-radius-lg: 30px;
+  --stella-shadow: 0 16px 45px rgba(17, 46, 89, .075);
+  --stella-max-width: 1180px;
+  --stella-font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  --stella-space-1: 4px;
+  --stella-space-2: 8px;
+  --stella-space-3: 12px;
+  --stella-space-4: 16px;
+  --stella-space-6: 24px;
+  --stella-space-8: 32px;
+  --stella-space-12: 48px;
+  --stella-space-16: 64px;
+  --stella-space-24: 96px;
+}
+
+/* Portable reset and accessible primitives. No framework or hosted font. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; overflow-x: clip; }
+body { margin: 0; min-width: 320px; font-family: var(--stella-font); color: var(--stella-ink); background: var(--stella-white); line-height: 1.72; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+:focus-visible { outline: 3px solid var(--stella-cyan); outline-offset: 4px; }
+.stella-skip { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.stella-skip:focus { position: fixed; z-index: 100; top: 12px; left: 12px; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; white-space: normal; background: var(--stella-navy); color: white; padding: 10px 14px; border-radius: 10px; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Portable, brand-neutral composition patterns powered by tokens. */
+.stella-container { width: min(calc(100% - 48px), var(--stella-max-width)); margin-inline: auto; }
+.stella-section { padding-block: clamp(72px, 9vw, 128px); }
+.stella-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--stella-blue); font-size: 12px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+.stella-eyebrow::before { content: ''; width: 24px; height: 2px; background: currentColor; }
+.stella-section-title { font-size: clamp(28px, 3.1vw, 43px); line-height: 1.36; letter-spacing: -.035em; margin: 20px 0 16px; font-weight: 800; }
+.stella-lead { font-size: 16px; color: var(--stella-muted); line-height: 2; }
+.stella-button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 54px; padding: 13px 24px; font-size: 14px; font-weight: 800; border-radius: 999px; text-decoration: none; border: 1px solid transparent; transition: background .2s, transform .2s, box-shadow .2s; }
+.stella-button:hover { transform: translateY(-2px); }
+.stella-button--primary { color: white; background: var(--stella-blue); box-shadow: 0 12px 25px rgba(7,91,203,.22); }
+.stella-button--primary:hover { background: #064ca9; }
+.stella-button--light { color: var(--stella-blue); background: white; border-color: #d6e6fb; }
+.stella-button--light:hover { background: var(--stella-blue-pale); }
+.stella-button--disabled { color: #63778e; background: #e9eef5; border-color: #d8e2ee; cursor: default; box-shadow: none; }
+.stella-button--disabled:hover { transform: none; }
+.stella-card { background: white; border: 1px solid var(--stella-line); border-radius: var(--stella-radius-lg); box-shadow: var(--stella-shadow); }
+.stella-overline { color: var(--stella-muted); letter-spacing: .13em; font-size: 11px; font-weight: 800; }
+.stella-muted { color: var(--stella-muted); }
+@media (max-width: 680px) { .stella-container { width: min(calc(100% - 36px), var(--stella-max-width)); } .stella-section { padding-block: 76px; } .stella-button { width: 100%; } }
+
+/* STELLA CYCLE | Visitor Home styles. No Sites-specific CSS here. */
+.stella-site { overflow: clip; }
+.stella-header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.93); border-bottom: 1px solid rgba(210,225,244,.75); backdrop-filter: blur(16px); }
+.stella-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 26px; min-height: 78px; }
+.stella-brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--stella-navy); font-weight: 900; font-size: 16px; letter-spacing: .07em; white-space: nowrap; }
+.stella-brand-star { width: 32px; height: 32px; display: grid; place-items: center; color: white; font-size: 19px; background: var(--stella-blue); border-radius: 10px; box-shadow: 0 6px 16px #075bcb38; }
+.stella-nav { display: flex; gap: clamp(14px,2vw,30px); align-items: center; }
+.stella-nav a { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-decoration: none; color: #294362; padding: 6px 0; }
+.stella-nav a:hover, .stella-nav a:focus-visible { color: var(--stella-blue); }
+.stella-nav .stella-nav-cta { padding: 10px 18px; background: var(--stella-blue); color: white; border-radius: 999px; }
+.stella-nav .stella-nav-cta:hover { color: white; background: #064ca9; }
+.stella-menu-button { display: none; border: 1px solid var(--stella-line); border-radius: 12px; padding: 9px 12px; background: white; color: var(--stella-navy); font-weight: 800; }
+.stella-hero { position: relative; padding: clamp(70px, 8vw, 112px) 0 54px; background: radial-gradient(circle at 95% 6%, #e9f5ff, transparent 35%), linear-gradient(180deg,#f9fcff 0%,white 95%); }
+.stella-hero::before { content: ''; position: absolute; right: max(2%, calc((100vw - 1320px)/2)); top: 50px; width: 290px; height: 290px; border: 1px solid #dbeafc; border-radius: 50%; pointer-events: none; }
+.stella-hero-copy { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) minmax(240px,370px); align-items: center; gap: clamp(32px,5vw,80px); }
+.stella-hero-eyebrow { display: inline-flex; gap: 12px; align-items: center; color: var(--stella-blue); font-size: 12px; font-weight: 800; letter-spacing: .2em; }
+.stella-hero-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--stella-blue); }
+.stella-hero h1 { color: var(--stella-navy); font-size: clamp(39px,5.2vw,72px); line-height: 1.32; letter-spacing: -.065em; margin: 22px 0 20px; font-weight: 900; }
+.stella-hero h1 .stella-accent { color: var(--stella-blue); }
+.stella-hero-sub { font-size: clamp(17px,2vw,22px); color: #3c5370; font-weight: 700; letter-spacing: .03em; }
+.stella-hero-description { max-width: 540px; color: var(--stella-muted); font-size: 14px; line-height: 2.1; margin: 24px 0 32px; }
+.stella-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.stella-logo-frame { position: relative; margin-left: auto; max-width: 365px; width: 100%; padding: 22px; background: white; border: 1px solid #e1ebf7; border-radius: 34px; box-shadow: 0 26px 68px rgba(13,60,116,.105); transform: rotate(2deg); }
+.stella-logo-frame::after { content: ''; position: absolute; inset: -12px; border: 1px dashed #c6ddf8; border-radius: 42px; z-index: -1; transform: rotate(-5deg); }
+.stella-logo-frame img { border-radius: 18px; width: 100%; }
+.stella-hero-bottom { display: flex; margin-top: 64px; align-items: center; justify-content: space-between; border-top: 1px solid #e6edf5; padding-top: 24px; }
+.stella-hero-bottom strong { color: var(--stella-navy); font-size: 11px; letter-spacing: .18em; }
+.stella-hero-bottom span { font-size: 11px; color: var(--stella-muted); }
+.stella-world { padding-top: 25px; padding-bottom: clamp(74px,8vw,112px); }
+.stella-world-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+.stella-world-head .stella-eyebrow { margin: 0; }
+.stella-world-head span:last-child { font-size: 12px; color: var(--stella-muted); }
+.stella-world-visual { position: relative; overflow: hidden; background: #f7fbff; border: 1px solid #e1eaf6; padding: 14px; border-radius: 26px; box-shadow: 0 20px 65px rgba(16,39,74,.08); }
+.stella-world-visual img { width: 100%; object-fit: contain; border-radius: 15px; }
+.stella-world-caption { margin-top: 13px; font-size: 12px; color: var(--stella-muted); text-align: right; }
+.stella-about { background: var(--stella-background); }
+.stella-about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(35px,7vw,96px); align-items: center; }
+.stella-about p { margin: 16px 0; }
+.stella-statement { background: #fff; border: 1px solid #e3eefa; border-radius: 28px; padding: clamp(24px, 4vw, 40px); box-shadow: var(--stella-shadow); }
+.stella-statement-mark { display: block; width: 40px; height: 40px; color: var(--stella-blue); font-size: 38px; font-weight: bold; line-height: 1; }
+.stella-statement-main { font-size: clamp(22px, 2.5vw, 32px); font-weight: 900; color: var(--stella-navy); margin: 18px 0; line-height: 1.6; }
+.stella-statement-footer { display: flex; gap: 7px; margin-top: 24px; }
+.stella-statement-footer span { flex: 1; height: 7px; border-radius: 9px; }
+.stella-statement-footer span:nth-child(1) { background: var(--stella-cyan); }
+.stella-statement-footer span:nth-child(2) { background: var(--stella-blue); }
+.stella-statement-footer span:nth-child(3) { background: var(--stella-green); }
+.stella-statement-footer span:nth-child(4) { background: var(--stella-red); }
+.stella-activities-heading { display: flex; justify-content: space-between; gap: 45px; align-items: end; margin-bottom: 35px; }
+.stella-activities-heading p { max-width: 350px; font-size: 13px; color: var(--stella-muted); margin: 0 0 7px; }
+.stella-activities-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+.stella-activity { min-height: 315px; position: relative; display: flex; flex-direction: column; padding: 27px 22px 24px; border-radius: 24px; background: white; border: 1px solid #e1e8f4; transition: transform .2s, box-shadow .2s; }
+.stella-activity:hover { transform: translateY(-5px); box-shadow: 0 16px 40px #112b4d12; }
+.stella-activity-num { color: #8da1b7; font-size: 11px; letter-spacing: .18em; font-weight: 800; }
+.stella-activity-icon { display: grid; place-items: center; width: 69px; height: 69px; border-radius: 21px; margin: 23px 0 25px; color: currentColor; background: color-mix(in srgb, currentColor 9%, white); }
+.stella-activity-icon svg { width: 34px; height: 34px; }
+.stella-activity h3 { color: var(--stella-navy); margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.stella-activity h3 span { display: block; font-size: 13px; margin-top: 4px; letter-spacing: 0; font-weight: 700; }
+.stella-activity p { color: var(--stella-muted); font-size: 13px; line-height: 1.85; margin: 17px 0 0; }
+.stella-activity-bar { margin-top: auto; height: 4px; width: 60px; border-radius: 4px; }
+.stella-activity.listen { color: var(--stella-cyan); }
+.stella-activity.mix { color: var(--stella-blue); }
+.stella-activity.create { color: var(--stella-green); }
+.stella-activity.connect { color: var(--stella-red); }
+.stella-activity.listen .stella-activity-bar { background: var(--stella-cyan); }
+.stella-activity.mix .stella-activity-bar { background: var(--stella-blue); }
+.stella-activity.create .stella-activity-bar { background: var(--stella-green); }
+.stella-activity.connect .stella-activity-bar { background: var(--stella-red); }
+.stella-schedule { background: linear-gradient(145deg,#0f2b54 0%,#10274a 52%,#103b69 100%); color: white; position: relative; overflow: hidden; }
+.stella-schedule::before { content: ''; position: absolute; right: -130px; top: -140px; width: 440px; height: 440px; border: 1px solid #ffffff28; border-radius: 50%; box-shadow: 0 0 0 75px #ffffff05, 0 0 0 155px #ffffff07; }
+.stella-schedule .stella-eyebrow { color: #8bcaff; }
+.stella-schedule .stella-section-title { color: white; }
+.stella-schedule .stella-lead { color: #b6c7db; }
+.stella-schedule-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 34px; }
+.stella-event { position: relative; z-index: 1; background: #ffffff12; border: 1px solid #ffffff20; border-radius: 23px; padding: 28px 27px; min-height: 205px; }
+.stella-event time { color: #93bce8; font-size: 12px; font-weight: 800; letter-spacing: .09em; }
+.stella-event h3 { margin: 20px 0 11px; font-size: 20px; }
+.stella-event p { color: #c4d3e4; font-size: 12px; margin: 0; line-height: 1.9; }
+.stella-schedule-note { margin: 26px 0 0; color: #9eb4d0; font-size: 11px; }
+.stella-members-inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(240px,.75fr); align-items: center; gap: 50px; }
+.stella-member-placeholder { background: linear-gradient(145deg,#e9f5ff,#f1faf7 80%); border: 1px solid #dbeafa; border-radius: 30px; min-height: 260px; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.stella-member-placeholder .orbit { font-size: 52px; color: var(--stella-blue); line-height: 1; margin-bottom: 18px; }
+.stella-member-placeholder p { margin: 7px 0 0; font-size: 12px; color: var(--stella-muted); }
+.stella-join { padding-block: 100px; background: var(--stella-background); }
+.stella-join-panel { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 24px; background: white; border: 1px solid #e0ebf7; border-radius: 32px; padding: clamp(28px,5vw,56px); box-shadow: var(--stella-shadow); }
+.stella-join-panel h2 { font-size: clamp(28px,3.3vw,44px); margin: 16px 0 10px; color: var(--stella-navy); letter-spacing: -.04em; }
+.stella-join-panel p { color: var(--stella-muted); max-width: 610px; font-size: 14px; }
+.stella-footer { padding: 50px 0 24px; border-top: 1px solid var(--stella-line); }
+.stella-footer-inner { display: flex; justify-content: space-between; gap: 32px; align-items: flex-start; }
+.stella-footer small { color: var(--stella-muted); font-size: 11px; }
+.stella-footer .stella-brand { margin-bottom: 15px; }
+.stella-footer nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.stella-footer nav a { font-size: 12px; color: var(--stella-muted); text-decoration: none; }
+.stella-footer nav a:hover { color: var(--stella-blue); }
+.stella-footer-bottom { margin-top: 40px; padding-top: 17px; border-top: 1px solid var(--stella-line); font-size: 11px; color: #92a0af; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
+.stella-footer-bottom small { font-size: 11px; }
+.stella-copyright { font-weight: 600; color: var(--stella-navy); }
+@media(max-width: 980px) {
+ .stella-hero-copy { grid-template-columns: minmax(0,1fr) 280px; gap: 25px; }
+ .stella-hero h1 { font-size: clamp(36px,5.4vw,54px); }
+ .stella-activities-grid { grid-template-columns: repeat(2,1fr); }
+ .stella-nav { gap: 13px; }
+ .stella-nav a { font-size: 11px; }
+ .stella-members-inner { gap: 28px; }
+}
+@media(max-width: 730px) {
+ .stella-header-inner { min-height: 68px; }
+ .stella-menu-button { display: inline-flex; align-items: center; gap: 9px; }
+ .stella-nav { position: absolute; display: none; flex-direction: column; align-items: stretch; gap: 0; left: 0; right: 0; top: 100%; background: white; border-bottom: 1px solid var(--stella-line); padding: 14px 22px 24px; box-shadow: 0 18px 30px #10274a16; }
+ .stella-nav[data-open="true"] { display: flex; }
+ .stella-nav a { padding: 11px 0; font-size: 13px; }
+ .stella-nav .stella-nav-cta { display: block; text-align: center; margin-top: 12px; }
+ .stella-hero { padding-top: 60px; }
+ .stella-hero-copy { grid-template-columns: 1fr; }
+ .stella-hero h1 { font-size: clamp(36px,9.5vw,54px); }
+ .stella-logo-frame { margin: 15px auto 0; width: min(280px,76%); transform: rotate(1.5deg); }
+ .stella-hero-bottom { margin-top: 52px; }
+ .stella-world-head { display: block; }
+ .stella-world-head span:last-child { display: block; margin-top: 8px; }
+ .stella-about-inner { grid-template-columns: 1fr; }
+ .stella-activities-heading { display: block; }
+ .stella-activities-heading p { max-width: none; margin: 16px 0 0; }
+ .stella-schedule-grid { grid-template-columns: 1fr; }
+ .stella-members-inner { grid-template-columns: 1fr; }
+ .stella-join-panel { grid-template-columns: 1fr; }
+ .stella-footer-inner { flex-direction: column; }
+}
+@media(max-width: 460px) { .stella-activities-grid { grid-template-columns: 1fr; } .stella-event { min-height: 170px; } .stella-hero-bottom { align-items: flex-start; gap: 18px; } .stella-hero-bottom span { text-align: right; } .stella-footer nav { gap: 13px; } }
+
+.stella-embed-copyright{padding:22px 5vw;text-align:center;border-top:1px solid #DCE6EF;background:#FFFFFF;color:#10274A;font-size:12px;font-weight:600;}
