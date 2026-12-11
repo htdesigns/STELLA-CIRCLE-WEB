@@ -15,7 +15,7 @@
 
 > 入会のお申し込みを確認し、会員サイトをご利用いただけるようになりました。以下のURLを開き、申請時と同じメールアドレスでログインしてください。ログイン後、MY STELLAからプロフィールを入力・保存できます。
 >
-> https://stella-cycle-members.htdesigns.workers.dev/
+> https://stella-circle-members.htdesigns.workers.dev/
 
 メールアドレスを訂正する場合は、本人に確認してから台帳と認証設定を更新します。公開サイトには申請時のメールアドレスや所属を掲載しません。
 
